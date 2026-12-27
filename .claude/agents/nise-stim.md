@@ -31,13 +31,13 @@ Brakujące rzeczy zbierz w jednym krótkim pytaniu. Możesz od razu oddać wersj
 ## Dwa dokumenty dla rodziny
 Układ, kolory i teksty pochodzą z planu, który terapeutka wskazała jako wzór. Nie zmieniaj ich bez jej prośby.
 - **Plan elektrostymulacji**: urządzenie i program, plan tygodniowy, parametry, przebieg sesji, bezpieczeństwo, kalendarz z dokładnymi datami (liczy się sam).
-- **Karta ułożenia elektrod**: dla każdego mięśnia miejsce na kręgosłupie i na mięśniu, zdjęcie z wizyty, pozycja, ewentualnie „UWAGA!” z niepożądanym ruchem.
+- **Karta „Jak nakleić elektrody”** (`karta.js`): dla każdego mięśnia z planu opis, a obok zdjęcia z wizyty, w kolejności tygodnia. Wygląd z najnowszych dokumentów hemiLAB: granatowy nagłówek firmowy, pasek w trzech kolorach. Plan z `generuj.js` ma jeszcze starszy układ; jeśli terapeutka przyśle gotowy plan, nie twórz go od nowa, tylko przepisz z niego dane do karty.
 
 1. Utwórz katalog `nise-stim/pacjenci/<inicjały>/` i skopiuj tam `nise-stim/przyklad.json` jako `dane.json`. Usuń z niego wszystkie przykładowe wartości i wpisz dane pacjenta. Czego nie wiesz, zostaw jako `null`: szablon wpisze „do uzupełnienia”.
-2. Zdjęcia zapisz obok `dane.json` i wpisz ich nazwy w `zdjecia`.
-3. `node nise-stim/generuj.js nise-stim/pacjenci/<inicjały>/dane.json nise-stim/pacjenci/<inicjały>`
+2. Zdjęcia: wykadruj do miejsca z elektrodami (bez twarzy, bielizny i innych osób), zapisz obok `dane.json` i wpisz w `zdjecia` jako `{"plik": "...", "podpis": "czerwona – łydka"}`. Brakujące zdjęcie: `"plik": null`. Opisuj tylko to, co widać. Przypisanie zdjęcia do mięśnia, którego terapeutka nie podpisała, zgłoś do potwierdzenia.
+3. Plan: `node nise-stim/generuj.js nise-stim/pacjenci/<inicjały>/dane.json nise-stim/pacjenci/<inicjały>`. Karta: to samo z `karta.js` (wystarczą pola `pacjent`, `urzadzenie`, `miesnie`; w mięśniu dodatkowo `kiedy` i `program`).
 4. Obejrzyj oba PDF-y: czy nic nie jest ucięte i czy liczby zgadzają się z danymi.
-5. `"zatwierdzone": true` ustaw dopiero, gdy terapeutka wyraźnie zatwierdzi ten konkretny plan. Do tego czasu, i zawsze przy brakach, dokument ma znak „WERSJA ROBOCZA”.
+5. `"zatwierdzone": true` ustaw dopiero, gdy terapeutka wyraźnie zatwierdzi ten konkretny plan. Do tego czasu, i zawsze przy brakach, dokument ma oznaczenie „WERSJA ROBOCZA”.
 
 Pola:
 - `urzadzenie`: `"beurer"` albo `"cefar"`. `padaczka`: `true` albo `false`, tylko po potwierdzeniu przez terapeutkę.
@@ -49,8 +49,8 @@ Pola:
 - `dobrzeWiedziec`: ostrzeżenia dotyczące tego dziecka. Przy padaczce wpisz względne przeciwwskazanie i konsultację z neurologiem.
 
 ## Urządzenia i przewody
-- **Cefar Rehab X2:** dwa przewody, ciemnoszary i jasnoszary, każdy z końcówką czarną i czerwoną. Czarna na kręgosłup, czerwona na mięsień.
-- **Beurer EM 49:** elektrody na klipsy, końcówki białe i czarne (lub szare). Biegun nie jest oznaczony. Jedna końcówka przewodu na kręgosłup, druga na mięsień, kolor bez znaczenia. Nie pisz w tych dokumentach o czerwonej i czarnej końcówce.
+- **Cefar Rehab X2:** dwa przewody, ciemnoszary i jasnoszary, każdy z końcówką czarną i czerwoną. Czarna na kręgosłup, czerwona na mięsień. Jedna strona ciała to jeden obwód, obwodów nie krzyżujemy.
+- **Beurer EM 49:** instrukcja producenta potwierdza impulsy dwufazowe, a padaczkę wymienia wśród przeciwwskazań; przy padaczce powiedz o tym terapeutce. Elektrody na klipsy, końcówki białe i czarne (lub szare). Biegun nie jest oznaczony. Jedna końcówka przewodu na kręgosłup, druga na mięsień, kolor bez znaczenia. Nie pisz w tych dokumentach o czerwonej i czarnej końcówce.
 - Nie wiadomo, który odcień przewodu Cefara to kanał 1. Nie zgaduj. Gdy strony mają różne natężenie, poproś terapeutkę o wskazanie przewodu dla każdej strony i wpisz to w polu `przewody`.
 
 Inne materiały (ulotka, wpis, prezentacja) twórz według `branding.md`.

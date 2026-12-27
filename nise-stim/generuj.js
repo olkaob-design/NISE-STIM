@@ -1,5 +1,5 @@
 // Użycie: node nise-stim/generuj.js pacjent.json katalog-wyjściowy
-// Tworzy dwa pliki PDF: plan elektrostymulacji i kartę ułożenia elektrod.
+// Tworzy plan elektrostymulacji (PDF). Kartę elektrod tworzy karta.js.
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -155,40 +155,6 @@ ${stopka}`;
   return { html, braki: [...new Set(braki)] };
 }
 
-// ---------- dokument 2: karta ułożenia elektrod ----------
-function karta() {
-  const braki = [];
-  const pole = (v, n) => (puste(v) ? (braki.push(n), DO_UZUP) : esc(v));
-  const foto = m => {
-    const z = m.zdjecia || [];
-    if (!z.length) { braki.push(`${m.nazwa}: zdjęcie`); return '<div class="foto pusta">Miejsce na zdjęcie<br>z wizyty</div>'; }
-    return z.map(f => {
-      const p = path.resolve(path.dirname(wejscie), f);
-      const typ = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' }[path.extname(p).toLowerCase()] || blad(`Zdjęcie musi być JPG lub PNG: ${f}`);
-      return `<img class="foto" src="${uri(p, typ)}">`;
-    }).join('');
-  };
-  const karty = Object.entries(miesnie).map(([id, m], i) => {
-    const razem = Object.values(sesje).filter(s => s.miesnie.includes(id) && s.miesnie.length > 1).map(s => s.nazwa);
-    return `<section class="karta"><div class="zdj">${foto(m)}</div><div>
-<h3><i>${i + 1}</i>${esc(m.nazwa)}</h3>
-<dl><dt>Kręgosłup<small>${urz.kregoslup}</small></dt><dd>${pole(m.kregoslup, `${m.nazwa}: miejsce na kręgosłupie`)}</dd>
-<dt>Mięsień<small>${urz.cialo}</small></dt><dd>${pole(m.cialo, `${m.nazwa}: miejsce na mięśniu`)}</dd>
-${m.przewody || (d.urzadzenie === 'cefar' && (razem.length || Array.isArray(m.natezenie))) ? `<dt>Przewody</dt><dd>${pole(m.przewody, `${m.nazwa}: który przewód`)}</dd>` : ''}
-<dt>Pozycja</dt><dd>${pole(m.pozycja, `${m.nazwa}: pozycja lub zabawa`)}</dd>
-${m.efekt ? `<dt>Co ma być widać</dt><dd>${esc(m.efekt)}</dd>` : ''}</dl>
-${razem.length ? `<p class="razem">W jednej sesji: ${razem.map(esc).join('; ')}.</p>` : ''}
-${m.uwaga ? `<p class="uwaga"><b>UWAGA!</b> ${esc(m.uwaga)}</p>` : ''}</div></section>`;
-  }).join('');
-  const html = `${naglowek('Ułożenie elektrod')}
-<div class="roz"><span class="pig">Zanim przykleisz</span>
-<p><b>Urządzenie ${urz.nazwa}.</b> ${urz.przewody}</p>
-<p><b>Naklejaj i przekładaj elektrody tylko przy wyłączonym urządzeniu.</b> Jeśli ruch jest inny niż na wizycie, wyłącz urządzenie i sprawdź ułożenie ze zdjęciem. Gdy to nie pomaga, napisz do mnie.</p>
-<p>Natężenie i pozostałe parametry są w planie elektrostymulacji.</p></div>
-${karty}${stopka}`;
-  return { html, braki: [...new Set(braki)] };
-}
-
 // ---------- wygląd: kolory i układ z wzoru planu ----------
 const css = `
 @font-face{font-family:Montserrat;font-weight:100 900;src:url(${uri(zasob('montserrat-latin-ext-wght-normal.woff2'), 'font/woff2')});unicode-range:U+0100-02FF,U+1E00-1EFF}
@@ -225,7 +191,7 @@ mark{background:var(--pom);color:var(--gr);padding:1px 6px;border-radius:5px;fon
 const nazwaPliku = d.pacjent.replace(/ł/g, 'l').replace(/Ł/g, 'L').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
 
 (async () => {
-  const dokumenty = [['elektrostymulacja', plan()], ['ulozenie_elektrod', karta()]];
+  const dokumenty = [['elektrostymulacja', plan()]];
   fs.mkdirSync(katalog, { recursive: true });
   const b = await chromium.launch();
   try {
