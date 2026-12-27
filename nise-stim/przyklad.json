@@ -1,0 +1,83 @@
+{
+  "zatwierdzone": false,
+  "pacjent": "Przykład Fikcyjny",
+  "imie": null,
+  "imieDopelniacz": null,
+  "dataDokumentu": "2027-01-04",
+  "start": "2027-01-04",
+  "koniec": "2027-01-31",
+  "urzadzenie": "cefar",
+  "program": "(numer programu)",
+  "padaczka": false,
+  "dobrzeWiedziec": [
+    {
+      "mocne": "To przykład z fikcyjnymi danymi.",
+      "tekst": "Służy tylko do pokazania układu dokumentu."
+    }
+  ],
+  "czas": {
+    "praca": "(np. … s)",
+    "przerwa": "(np. … s)",
+    "ramp": "(np. … s)",
+    "sesja": "(np. … min)"
+  },
+  "miesnie": {
+    "posladkowy": {
+      "nazwa": "Pośladkowy wielki",
+      "szerokosc": "(… µs)",
+      "czestotliwosc": "(… Hz)",
+      "natezenie": null,
+      "kregoslup": "(miejsce na kręgosłupie)",
+      "cialo": "(miejsce na mięśniu)",
+      "przewody": "(np. ciemnoszary: strona lewa, jasnoszary: strona prawa)",
+      "pozycja": "wstawanie z krzesełka i siadanie, w zabawie",
+      "efekt": "biodra prostują się",
+      "uwaga": null,
+      "zdjecia": []
+    },
+    "plaszczkowaty": {
+      "nazwa": "Płaszczkowaty",
+      "szerokosc": "(… µs)",
+      "czestotliwosc": "(… Hz)",
+      "natezenie": null,
+      "kregoslup": "(miejsce na kręgosłupie)",
+      "cialo": "(miejsce na mięśniu)",
+      "pozycja": "stanie przy stoliku",
+      "uwaga": "(niepożądany ruch i co wtedy zrobić)",
+      "zdjecia": []
+    }
+  },
+  "sesje": {
+    "posl": {
+      "nazwa": "Pośladkowy wielki",
+      "krotko": "Pośladkowy wielki",
+      "miesnie": [
+        "posladkowy"
+      ]
+    },
+    "plas": {
+      "nazwa": "Płaszczkowaty",
+      "krotko": "Płaszczkowaty",
+      "miesnie": [
+        "plaszczkowaty"
+      ]
+    }
+  },
+  "cykl": [
+    [
+      "posl"
+    ],
+    [
+      "plas"
+    ],
+    "przerwa",
+    [
+      "posl"
+    ],
+    [
+      "plas"
+    ],
+    "przerwa",
+    "przerwa"
+  ]
+}

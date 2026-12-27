@@ -1,0 +1,6 @@
+# Materiały kursu NISE-Stim są zastrzeżone (slajd 6) – nie publikować.
+nise-stim/wiedza/kurs-*.md
+*.pdf
+# Dane pacjentów – nigdy do repozytorium.
+nise-stim/pacjenci/*
+!nise-stim/pacjenci/.gitkeep
